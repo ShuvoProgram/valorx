@@ -26,7 +26,7 @@ const MapsSection: React.FC = () => {
     return (
         <section className="py-24 bg-[#ece8e1] relative overflow-hidden">
             <div className="absolute right-0 top-0 w-1/2 h-full bg-[#ff4655]/5 cut-corner-bottom-left" />
-            <div className="container mx-auto px-8 relative z-10">
+            <div className="container mx-auto px-4 md:px-8 relative z-10">
                 <div className="flex flex-col md:flex-row justify-between items-end mb-12">
                     <h2 className="text-6xl font-header text-[#0f1923] leading-[0.85]">
                         GLOBAL <br /> <span className="text-[#ff4655]">BATTLEGROUNDS</span>

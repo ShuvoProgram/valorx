@@ -12,6 +12,7 @@ interface NewsCardProps {
     date: string;
     featured?: boolean;
     delay?: number;
+    filter?: string;
 }
 
 const NewsCard: React.FC<NewsCardProps> = ({
@@ -21,7 +22,8 @@ const NewsCard: React.FC<NewsCardProps> = ({
     excerpt,
     date,
     featured = false,
-    delay = 0
+    delay = 0,
+    filter
 }) => {
     return (
         <motion.article
@@ -38,7 +40,7 @@ const NewsCard: React.FC<NewsCardProps> = ({
                 <motion.img
                     src={image}
                     alt={title}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${filter || ''}`}
                     variants={{
                         initial: { scale: 1 },
                         hover: { scale: 1.1 }

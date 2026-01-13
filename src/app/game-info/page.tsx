@@ -21,7 +21,7 @@ export default function GameInfoPage() {
                 <Navbar />
 
                 {/* Section 1: Game Overview Hero */}
-                <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+                <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 overflow-hidden">
                     {/* Background Effect */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#1b2733] to-[#0f1923] opacity-50" />
 
@@ -41,7 +41,7 @@ export default function GameInfoPage() {
 
                         <AnimatedText
                             text="MASTER THE ART OF TACTICAL WARFARE"
-                            className="font-header text-6xl md:text-8xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-8xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.p
@@ -107,7 +107,7 @@ export default function GameInfoPage() {
                 </section>
 
                 {/* Section 2: Game Modes */}
-                <section className="py-24 px-8 md:px-24 bg-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -180,7 +180,7 @@ export default function GameInfoPage() {
                 </section>
 
                 {/* Section 3: Agents System */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div
@@ -247,7 +247,7 @@ export default function GameInfoPage() {
                 </section>
 
                 {/* Section 4: Weapons Arsenal */}
-                <section className="py-24 px-8 md:px-24 bg-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -306,7 +306,7 @@ export default function GameInfoPage() {
                 </section>
 
                 {/* Section 5: Competitive Play */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div
@@ -376,7 +376,7 @@ export default function GameInfoPage() {
                 </section>
 
                 {/* CTA Section */}
-                <section className="py-20 px-8 bg-gradient-to-b from-[#0f1923] to-black">
+                <section className="py-20 px-4 bg-gradient-to-b from-[#0f1923] to-black">
                     <div className="max-w-4xl mx-auto text-center">
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}

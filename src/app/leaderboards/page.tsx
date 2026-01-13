@@ -36,7 +36,7 @@ export default function LeaderboardsPage() {
                 <Navbar />
 
                 {/* Section 1: Global Rankings */}
-                <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+                <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 overflow-hidden">
                     {/* Background Effect */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#1b2733] to-[#0f1923] opacity-50" />
 
@@ -50,7 +50,7 @@ export default function LeaderboardsPage() {
 
                         <AnimatedText
                             text="TOP COMPETITORS"
-                            className="font-header text-6xl md:text-8xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-8xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.p
@@ -75,55 +75,43 @@ export default function LeaderboardsPage() {
                             </motion.div>
                         </div>
 
-                        {/* Global Leaderboard Table */}
-                        <div className="overflow-x-auto mb-16">
-                            <table className="w-full">
-                                <thead>
-                                    <tr className="border-b-2 border-[#ff4655]">
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            Rank
-                                        </th>
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            Player
-                                        </th>
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            Tier
-                                        </th>
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            Rating
-                                        </th>
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            W/L
-                                        </th>
-                                        <th className="px-6 py-4 text-left text-xs font-bold tracking-wider uppercase text-gray-400">
-                                            Region
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {globalPlayers.map((player, index) => (
-                                        <LeaderboardRow
-                                            key={player.rank}
-                                            rank={player.rank}
-                                            playerName={player.name}
-                                            rankTier={player.tier}
-                                            rating={player.rating}
-                                            wins={player.wins}
-                                            losses={player.losses}
-                                            region={player.region}
-                                            rankChange={player.change}
-                                            delay={index * 0.05}
-                                            isTopThree={player.rank <= 3}
-                                        />
-                                    ))}
-                                </tbody>
-                            </table>
+                        {/* Global Leaderboard - Gamified UI */}
+                        <div className="flex flex-col gap-4 mb-16">
+                            {/* Header Row */}
+                            <div className="flex items-center text-xs font-bold tracking-wider uppercase text-gray-400 px-6 mb-2">
+                                <div className="w-24">Rank</div>
+                                <div className="flex-1">Player</div>
+                                <div className="w-32 hidden md:block">Tier</div>
+                                <div className="w-32 hidden md:block">Rating</div>
+                                <div className="w-32 text-center hidden md:block">W/L</div>
+                                <div className="w-24 text-right hidden md:block">Region</div>
+                            </div>
+
+                            {/* Rows */}
+                            <div className="flex flex-col gap-3">
+                                {globalPlayers.map((player, index) => (
+                                    <LeaderboardRow
+                                        key={player.rank}
+                                        rank={player.rank}
+                                        playerName={player.name}
+                                        rankTier={player.tier}
+                                        rating={player.rating}
+                                        wins={player.wins}
+                                        losses={player.losses}
+                                        region={player.region}
+                                        rankChange={player.change}
+                                        delay={index * 0.05}
+                                        isTopThree={player.rank <= 3}
+                                        isGlobal={true} // Add this prop to toggle specific styles
+                                    />
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 {/* Section 2: Regional Leaderboards */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -145,22 +133,49 @@ export default function LeaderboardsPage() {
                             </motion.p>
                         </div>
 
-                        {/* Region Tabs */}
-                        <div className="flex flex-wrap gap-4 mb-8">
-                            {regions.map((region) => (
-                                <motion.button
-                                    key={region}
-                                    onClick={() => setSelectedRegion(region)}
-                                    className={`px-6 py-3 font-bold text-sm tracking-wider uppercase transition-all ${selectedRegion === region
-                                        ? 'bg-[#ff4655] text-white'
-                                        : 'bg-[#1b2733]/50 text-gray-400 hover:bg-[#1b2733] border border-white/10'
-                                        }`}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    {region}
-                                </motion.button>
-                            ))}
+                        {/* Region Tabs - Gamified */}
+                        <div className="flex flex-wrap gap-2 mb-8">
+                            {regions.map((region) => {
+                                const isActive = selectedRegion === region;
+                                return (
+                                    <button
+                                        key={region}
+                                        onClick={() => setSelectedRegion(region)}
+                                        className="relative group px-8 py-3 min-w-[120px] outline-none"
+                                    >
+                                        {/* Background Shape (Skewed) */}
+                                        <div
+                                            className={`absolute inset-0 transform -skew-x-12 border transition-all duration-300 ease-out ${isActive
+                                                ? 'bg-[#ff4655] border-[#ff4655] shadow-[0_0_20px_rgba(255,70,85,0.4)]'
+                                                : 'bg-[#1b2733]/40 border-white/10 group-hover:border-white/30 group-hover:bg-[#1b2733]/60'
+                                                }`}
+                                        />
+
+                                        {/* Tech Deco Lines (Corner accents) */}
+                                        {isActive && (
+                                            <>
+                                                <div className="absolute top-1 left-1 w-2 h-2 border-t-2 border-l-2 border-white/30 transform -skew-x-12" />
+                                                <div className="absolute bottom-1 right-1 w-2 h-2 border-b-2 border-r-2 border-white/30 transform -skew-x-12" />
+                                            </>
+                                        )}
+
+                                        {/* Text Content */}
+                                        <div className="relative z-10 flex items-center justify-center gap-2">
+                                            <span className={`font-header font-bold text-sm tracking-widest uppercase transition-colors duration-200 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-white'
+                                                }`}>
+                                                {region}
+                                            </span>
+                                            {/* Active Dot */}
+                                            {isActive && (
+                                                <motion.div
+                                                    layoutId="active-dot"
+                                                    className="w-1.5 h-1.5 bg-white rotate-45"
+                                                />
+                                            )}
+                                        </div>
+                                    </button>
+                                );
+                            })}
                         </div>
 
                         {/* Regional Table */}
@@ -208,7 +223,7 @@ export default function LeaderboardsPage() {
                 </section>
 
                 {/* Section 3: Agent Specialists */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div

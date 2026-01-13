@@ -12,8 +12,21 @@ import VideoCard from '@/components/VideoCard';
 import ScreenshotCard from '@/components/ScreenshotCard';
 import ArtworkCard from '@/components/ArtworkCard';
 import HighlightCard from '@/components/HighlightCard';
+import VideoModal from '@/components/VideoModal';
+import { useMediaData } from '@/hooks/useMediaData';
+
+interface VideoData {
+    title: string;
+    url: string;
+}
 
 export default function MediaPage() {
+    const { videos, wallpapers } = useMediaData();
+    const [selectedVideo, setSelectedVideo] = React.useState<VideoData | null>(null);
+
+    const handleVideoClick = (video: VideoData) => {
+        setSelectedVideo(video);
+    };
     return (
         <>
             <GlobalStyles />
@@ -21,7 +34,7 @@ export default function MediaPage() {
                 <Navbar />
 
                 {/* Section 1: Videos & Trailers Hero */}
-                <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+                <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 pb-20 overflow-hidden">
                     {/* Background Effect */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#1b2733] to-[#0f1923] opacity-50" />
 
@@ -35,7 +48,7 @@ export default function MediaPage() {
 
                         <AnimatedText
                             text="EPIC MOMENTS CAPTURED"
-                            className="font-header text-6xl md:text-8xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-8xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.p
@@ -60,63 +73,37 @@ export default function MediaPage() {
                             </motion.div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                <VideoCard
-                                    title="Official Launch Trailer - Episode 08"
-                                    thumbnail="https://picsum.photos/seed/video1/640/360"
-                                    duration="2:45"
-                                    views="2.5M"
-                                    category="Official"
-                                    delay={0}
-                                />
-                                <VideoCard
-                                    title="New Agent Reveal: SHADOW"
-                                    thumbnail="https://picsum.photos/seed/video2/640/360"
-                                    duration="1:30"
-                                    views="1.8M"
-                                    category="Agent"
-                                    delay={0.1}
-                                />
-                                <VideoCard
-                                    title="Map Walkthrough: Ascent Rework"
-                                    thumbnail="https://picsum.photos/seed/video3/640/360"
-                                    duration="4:12"
-                                    views="950K"
-                                    category="Maps"
-                                    delay={0.2}
-                                />
-                                <VideoCard
-                                    title="Competitive Highlights - Act II"
-                                    thumbnail="https://picsum.photos/seed/video4/640/360"
-                                    duration="3:28"
-                                    views="1.2M"
-                                    category="Gameplay"
-                                    delay={0.3}
-                                />
-                                <VideoCard
-                                    title="Cinematic: The Protocol"
-                                    thumbnail="https://picsum.photos/seed/video5/640/360"
-                                    duration="5:00"
-                                    views="3.1M"
-                                    category="Cinematic"
-                                    delay={0.4}
-                                />
-                                <VideoCard
-                                    title="Battle Pass Overview - Season 8"
-                                    thumbnail="https://picsum.photos/seed/video6/640/360"
-                                    duration="2:15"
-                                    views="875K"
-                                    category="News"
-                                    delay={0.5}
-                                />
+                                {videos.map((video, index) => (
+                                    <VideoCard
+                                        key={video.id}
+                                        title={video.title}
+                                        thumbnail={video.thumbnail}
+                                        duration={video.duration}
+                                        views={video.views}
+                                        category={video.category}
+                                        delay={index * 0.1}
+                                        onClick={() => handleVideoClick({
+                                            title: video.title,
+                                            url: video.url
+                                        })}
+                                    />
+                                ))}
                             </div>
                         </div>
                     </div>
+
+                    <VideoModal
+                        isOpen={selectedVideo !== null}
+                        onClose={() => setSelectedVideo(null)}
+                        videoUrl={selectedVideo?.url || ''}
+                        title={selectedVideo?.title || ''}
+                    />
 
                     {/* Scroll Indicator */}
                     <motion.div
                         animate={{ y: [0, 10, 0] }}
                         transition={{ repeat: Infinity, duration: 2 }}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"
+                        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"
                     >
                         <div className="w-[1px] h-12 bg-white" />
                         <span className="text-[10px] tracking-widest uppercase text-white">Scroll</span>
@@ -124,7 +111,7 @@ export default function MediaPage() {
                 </section>
 
                 {/* Section 2: Screenshots Gallery */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -147,60 +134,21 @@ export default function MediaPage() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss1/800/450"
-                                title="Jett Ultimate Ace"
-                                category="Agents"
-                                delay={0}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss2/800/450"
-                                title="Bind A Site"
-                                category="Maps"
-                                delay={0.05}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss3/800/450"
-                                title="Phantom Headshot"
-                                category="Weapons"
-                                delay={0.1}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss4/800/450"
-                                title="Phoenix Molly"
-                                category="Abilities"
-                                delay={0.15}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss5/800/450"
-                                title="Split B Heaven"
-                                category="Maps"
-                                delay={0.2}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss6/800/450"
-                                title="Operator Clutch"
-                                category="Weapons"
-                                delay={0.25}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss7/800/450"
-                                title="Sage Wall"
-                                category="Abilities"
-                                delay={0.3}
-                            />
-                            <ScreenshotCard
-                                image="https://picsum.photos/seed/ss8/800/450"
-                                title="Haven C Long"
-                                category="Maps"
-                                delay={0.35}
-                            />
+                            {wallpapers.map((wallpaper, index) => (
+                                <ScreenshotCard
+                                    key={wallpaper.id}
+                                    image={wallpaper.url}
+                                    title={wallpaper.title}
+                                    category={wallpaper.category}
+                                    delay={index * 0.05}
+                                />
+                            ))}
                         </div>
                     </div>
                 </section>
 
                 {/* Section 3: Artwork & Wallpapers */}
-                <section className="py-24 px-8 md:px-24 bg-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -224,45 +172,45 @@ export default function MediaPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art1/1920/1080"
-                                title="Episode 08 Key Art"
-                                resolutions={['1920x1080', '2560x1440', '3840x2160']}
-                                category="Episode Art"
+                                image="/assets/img/China_PreRegistration_KV.jpg"
+                                title="China Launch Celebration"
+                                resolutions={['1920x1080']}
+                                category="Event Art"
                                 delay={0}
                             />
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art2/1920/1080"
-                                title="Agent Gallery - Duelists"
-                                resolutions={['1920x1080', '2560x1440']}
+                                image="/assets/img/LNY_Sage-4_BeachDay.jpg"
+                                title="Sage: Day Off"
+                                resolutions={['1920x1080']}
                                 category="Agent Art"
                                 delay={0.1}
                             />
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art3/1920/1080"
-                                title="Ascent Panorama"
+                                image="/assets/img/China_CG_Haven_Overlook.jpg"
+                                title="Haven Panorama"
                                 resolutions={['1920x1080', '3840x2160']}
                                 category="Map Art"
                                 delay={0.2}
                             />
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art4/1920/1080"
-                                title="Battle Pass Collection"
-                                resolutions={['1920x1080', '2560x1440', '3840x2160']}
-                                category="Event Art"
+                                image="/assets/img/Valorant_CloseBeta_Final_design.jpg"
+                                title="Beta Era Concepts"
+                                resolutions={['1920x1080']}
+                                category="Concept Art"
                                 delay={0.3}
                             />
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art5/1920/1080"
-                                title="Champions Bundle"
-                                resolutions={['1920x1080', '2560x1440']}
-                                category="Event Art"
+                                image="/assets/img/DL_Tease_16x9_v1.jpg"
+                                title="Deadlock Teaser"
+                                resolutions={['1920x1080']}
+                                category="Agent Art"
                                 delay={0.4}
                             />
                             <ArtworkCard
-                                image="https://picsum.photos/seed/art6/1920/1080"
-                                title="Protocol Operative"
+                                image="/assets/img/China_CG_EndMap_Full.jpg"
+                                title="Cinematic Environments"
                                 resolutions={['1920x1080', '3840x2160']}
-                                category="Agent Art"
+                                category="Cinematic Art"
                                 delay={0.5}
                             />
                         </div>
@@ -270,7 +218,7 @@ export default function MediaPage() {
                 </section>
 
                 {/* Section 4: Community Highlights */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div
@@ -303,63 +251,63 @@ export default function MediaPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm1/800/450"
-                                title="TenZ Insane 1v5 Clutch"
-                                description="Watch as TenZ pulls off an incredible 1v5 clutch in the VCT Grand Finals."
+                                image="/assets/img/China_CG_A2_Full.jpg"
+                                title="Jett: Aerial Ace"
+                                description="Watch the most incredible aerial plays and updraft outplays from the latest compiled highlights."
                                 source="YouTube"
                                 sourceIcon={<Youtube size={14} />}
-                                stats={{ views: '1.5M', likes: '95K' }}
-                                link="#"
+                                stats={{ views: '4.2M', likes: '210K' }}
+                                link="https://www.youtube.com/watch?v=kYmX3fO_Xzw"
                                 delay={0}
                             />
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm2/800/450"
-                                title="Fan Art: Neon Cityscape"
-                                description="Amazing digital artwork by @artist showcasing Neon in a cyberpunk setting."
+                                image="/assets/img/LNY_Sage-6_WrapUp.jpg"
+                                title="Fan Art: Sage's Rest"
+                                description="Stunning community artwork showcasing a rare peaceful moment for Sage."
                                 source="Twitter"
                                 sourceIcon={<Twitter size={14} />}
-                                stats={{ likes: '12.5K' }}
-                                link="#"
+                                stats={{ likes: '18.5K' }}
+                                link="https://twitter.com/PlayVALORANT"
                                 delay={0.1}
                             />
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm3/800/450"
-                                title="Pro Montage: Aspas Highlights"
-                                description="The best plays from Aspas in the 2024 competitive season."
-                                source="Twitch"
-                                sourceIcon={<Twitch size={14} />}
-                                stats={{ views: '850K', likes: '42K' }}
-                                link="#"
+                                image="/assets/img/Operator.jpeg"
+                                title="Operator Masterclass"
+                                description="Learn how to hold angles and flick like a pro with this deep dive guide."
+                                source="YouTube"
+                                sourceIcon={<Youtube size={14} />}
+                                stats={{ views: '950K', likes: '48K' }}
+                                link="https://www.youtube.com/watch?v=hhlgphVf-1g"
                                 delay={0.2}
                             />
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm4/800/450"
-                                title="Cosplay: Reyna - Empress"
-                                description="Stunning Reyna cosplay by @cosplayer at VCT Champions."
-                                source="Twitter"
+                                image="/assets/img/LNY_Sage-3_NightMarket.jpg"
+                                title="Cosplay: Night Market"
+                                description="Incredible detail in this real-life recreation of the Night Market atmosphere."
+                                source="Instagram"
                                 sourceIcon={<Twitter size={14} />}
-                                stats={{ likes: '28K' }}
-                                link="#"
+                                stats={{ likes: '32K' }}
+                                link="https://www.instagram.com/valorant/"
                                 delay={0.3}
                             />
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm5/800/450"
-                                title="Lineups Guide: Viper - Bind"
-                                description="Complete guide to Viper's best lineups on Bind by ProGuides."
+                                image="/assets/img/California Sand DL TYPE_dl.png"
+                                title="Deadlock Agent Guide"
+                                description="Master the newest sentinel with these essential setups and strategies."
                                 source="YouTube"
                                 sourceIcon={<Youtube size={14} />}
-                                stats={{ views: '500K', likes: '32K' }}
-                                link="#"
+                                stats={{ views: '600K', likes: '25K' }}
+                                link="https://www.youtube.com/watch?v=B7b4Fv5_z6c"
                                 delay={0.4}
                             />
                             <HighlightCard
-                                image="https://picsum.photos/seed/comm6/800/450"
-                                title="Tournament Winner - Team Liquid"
-                                description="Team Liquid's championship-winning moment at VCT Masters."
+                                image="/assets/img/Vandal.jpeg"
+                                title="VCT: Championship Moment"
+                                description="The final round that decided everything. Witness history in the making."
                                 source="Twitch"
                                 sourceIcon={<Twitch size={14} />}
-                                stats={{ views: '2.1M', likes: '120K' }}
-                                link="#"
+                                stats={{ views: '2.5M', likes: '150K' }}
+                                link="https://www.twitch.tv/valorant"
                                 delay={0.5}
                             />
                         </div>

@@ -71,14 +71,16 @@ const ArtworkCard: React.FC<ArtworkCardProps> = ({
                 </div>
 
                 {/* Download Button */}
-                <motion.button
+                <motion.a
+                    href={image}
+                    download
                     className="w-full py-3 bg-transparent border-2 border-[#ff4655] text-[#ff4655] font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 hover:bg-[#ff4655] hover:text-white transition-all"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                 >
                     <Download size={14} />
                     DOWNLOAD WALLPAPER
-                </motion.button>
+                </motion.a>
             </div>
 
             {/* Hover Glow Effect */}

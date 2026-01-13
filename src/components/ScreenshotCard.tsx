@@ -61,10 +61,14 @@ const ScreenshotCard: React.FC<ScreenshotCardProps> = ({
                     <h3 className="font-header text-xl text-white text-center px-4">
                         {title}
                     </h3>
-                    <button className="px-4 py-2 bg-[#ff4655] text-white font-bold text-xs tracking-wider uppercase flex items-center gap-2 hover:bg-white hover:text-[#ff4655] transition-colors">
+                    <a
+                        href={image}
+                        download
+                        className="px-4 py-2 bg-[#ff4655] text-white font-bold text-xs tracking-wider uppercase flex items-center gap-2 hover:bg-white hover:text-[#ff4655] transition-colors"
+                    >
                         <Download size={14} />
                         DOWNLOAD
-                    </button>
+                    </a>
                 </motion.div>
 
                 {/* Category Badge */}

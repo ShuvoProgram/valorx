@@ -29,13 +29,16 @@ const HighlightCard: React.FC<HighlightCardProps> = ({
     delay = 0
 }) => {
     return (
-        <motion.div
+        <motion.a
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay, duration: 0.5 }}
             whileHover="hover"
-            className="relative group bg-[#1b2733]/30 border border-white/10 overflow-hidden cursor-pointer"
+            className="relative group bg-[#1b2733]/30 border border-white/10 overflow-hidden cursor-pointer block"
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
         >
             {/* Image */}
             <div className="relative aspect-video overflow-hidden">
@@ -118,7 +121,7 @@ const HighlightCard: React.FC<HighlightCardProps> = ({
                 }}
                 transition={{ duration: 0.4 }}
             />
-        </motion.div>
+        </motion.a>
     );
 };
 

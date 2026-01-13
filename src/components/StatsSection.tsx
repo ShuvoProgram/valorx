@@ -22,7 +22,7 @@ const features = [
 const StatsSection: React.FC = () => {
     return (
         <section className="py-24 bg-[#ece8e1] text-[#0f1923] relative">
-            <div className="container mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="container mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div>
                     <span className="font-header text-[#ff4655] text-xl">COMPETITIVE INTEGRITY</span>
                     <h2 className="font-header text-6xl leading-[0.9] mb-8 mt-2">

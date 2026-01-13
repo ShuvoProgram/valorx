@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
             <div className="flex justify-center gap-8 mb-8">
                 <Target size={24} className="text-[#ff4655]" />
             </div>
-            <div className="flex justify-center gap-6 mb-6">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mb-6">
                 <Link href="/privacy-policy" className="hover:text-white cursor-pointer transition-colors">
                     PRIVACY POLICY
                 </Link>

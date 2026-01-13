@@ -37,7 +37,7 @@ const weapons = [
 const ArsenalSection: React.FC = () => {
     return (
         <section className="py-24 bg-[#111] relative">
-            <div className="container mx-auto px-8">
+            <div className="container mx-auto px-4 md:px-8">
                 <div className="flex items-center gap-4 mb-12">
                     <div className="w-2 h-12 bg-[#ff4655]" />
                     <div>

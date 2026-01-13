@@ -72,7 +72,7 @@ export default function SupportPage() {
                 <Navbar />
 
                 {/* Section 1: FAQ */}
-                <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+                <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 overflow-hidden">
                     {/* Background Effect */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#1b2733] to-[#0f1923] opacity-50" />
 
@@ -86,7 +86,7 @@ export default function SupportPage() {
 
                         <AnimatedText
                             text="GET SUPPORT"
-                            className="font-header text-6xl md:text-8xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-8xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.p
@@ -130,7 +130,7 @@ export default function SupportPage() {
                         </div>
 
                         {/* FAQ Grid */}
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-16">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-16 items-start">
                             {filteredFAQs.map((faq, index) => (
                                 <FAQItem
                                     key={index}
@@ -145,7 +145,7 @@ export default function SupportPage() {
                 </section>
 
                 {/* Section 2: Contact Support */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
                     <div className="max-w-4xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div
@@ -270,7 +270,7 @@ export default function SupportPage() {
                 </section>
 
                 {/* Section 3: Known Issues */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div

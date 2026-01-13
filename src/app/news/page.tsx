@@ -19,7 +19,7 @@ export default function NewsPage() {
                 <Navbar />
 
                 {/* Section 1: Latest News & Updates */}
-                <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+                <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 overflow-hidden">
                     {/* Background Effect */}
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0f1923] via-[#1b2733] to-[#0f1923] opacity-50" />
 
@@ -33,7 +33,7 @@ export default function NewsPage() {
 
                         <AnimatedText
                             text="STAY INFORMED"
-                            className="font-header text-6xl md:text-8xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-8xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.p
@@ -62,53 +62,53 @@ export default function NewsPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
                             {/* Featured Article */}
                             <NewsCard
-                                image="https://picsum.photos/seed/news-featured/1200/600"
-                                category="Major Update"
-                                title="Episode 08 Act II: Shadows Rising - Major Content Drop"
-                                excerpt="The biggest update of the year is here! Experience new agents, maps, and game modes in Episode 08 Act II. Plus, exclusive Battle Pass content and competitive changes."
-                                date="Jan 9, 2026"
+                                image="/assets/img/LNY_Sage-1_TravelPrep.jpg"
+                                category="Event"
+                                title="Lunar New Year: Sage's Journey"
+                                excerpt="Join Sage as she travels home for the holidays. Unlock exclusive travel-themed rewards and discover new lore entries in the latest event pass."
+                                date="Jan 14, 2026"
                                 featured={true}
                                 delay={0}
                             />
 
                             {/* Regular Articles */}
                             <NewsCard
-                                image="https://picsum.photos/seed/news1/800/450"
-                                category="Announcement"
-                                title="VCT Champions 2026 Dates Announced"
-                                excerpt="Mark your calendars! The biggest tournament of the year returns this summer with $2M prize pool."
-                                date="Jan 8, 2026"
+                                image="/assets/img/Phantom.jpeg"
+                                category="Weapon Depth"
+                                title="Arsenal Analysis: The Phantom"
+                                excerpt="Why the silencer matters more than you think. A deep dive into the spray patterns and damage ranges."
+                                date="Jan 12, 2026"
                                 delay={0.1}
                             />
                             <NewsCard
-                                image="https://picsum.photos/seed/news2/800/450"
-                                category="Event"
-                                title="Limited Time Game Mode: Replication Returns"
-                                excerpt="Fan-favorite mode is back for two weeks. Everyone plays the same agent in this chaotic 5v5 experience."
-                                date="Jan 7, 2026"
+                                image="/assets/img/LNY_Sage-2_ShoppingB.jpg"
+                                category="Community"
+                                title="Night Market: Special Edition"
+                                excerpt="Your personal market is back with a twist. Increased chances for Select and Deluxe edition skins this week."
+                                date="Jan 10, 2026"
                                 delay={0.2}
                             />
                             <NewsCard
-                                image="https://picsum.photos/seed/news3/800/450"
-                                category="Esports"
-                                title="Team Liquid Wins Masters Tournament"
-                                excerpt="In a thrilling grand finals, Team Liquid secures their first international trophy of the year."
-                                date="Jan 6, 2026"
+                                image="/assets/img/Sheriff.jpeg"
+                                category="Meta Watch"
+                                title="The Sheriff Economy"
+                                excerpt="How the 800-credit hand cannon is reshaping pistol rounds in high-ELO competitive play."
+                                date="Jan 8, 2026"
                                 delay={0.3}
                             />
                             <NewsCard
-                                image="https://picsum.photos/seed/news4/800/450"
-                                category="Update"
-                                title="New Skin Collection: Radiant Crisis"
-                                excerpt="The premium Radiant Crisis bundle arrives next week featuring animated weapon skins and finishers."
-                                date="Jan 5, 2026"
+                                image="/assets/img/LNY_Sage-5_CallBack.jpg"
+                                category="Dev Updates"
+                                title="Voice of the Agent"
+                                excerpt="Recording session insights: How we capture the personality of our agents through voice lines."
+                                date="Jan 6, 2026"
                                 delay={0.4}
                             />
                             <NewsCard
-                                image="https://picsum.photos/seed/news5/800/450"
-                                category="Community"
-                                title="Creator Spotlight: Top Community Montages"
-                                excerpt="Check out the best community-created content from this month, showcasing incredible plays."
+                                image="/assets/img/LNY_Sage-2_ShoppingC.jpg"
+                                category="Art Team"
+                                title="Concepting Casual Wear"
+                                excerpt="The design philosophy behind the 'Day Off' player cards and how we dress agents outside of battle."
                                 date="Jan 4, 2026"
                                 delay={0.5}
                             />
@@ -117,7 +117,7 @@ export default function NewsPage() {
                 </section>
 
                 {/* Section 2: Patch Notes */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#0f1923] to-[#1b2733]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12">
                             <motion.div
@@ -139,7 +139,7 @@ export default function NewsPage() {
                             </motion.p>
                         </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                             <PatchNoteCard
                                 version="8.2"
                                 date="January 9, 2026"
@@ -200,7 +200,7 @@ export default function NewsPage() {
                 </section>
 
                 {/* Section 3: Developer Insights */}
-                <section className="py-24 px-8 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
+                <section className="py-24 px-4 md:px-24 bg-gradient-to-b from-[#1b2733] to-[#0f1923]">
                     <div className="max-w-7xl mx-auto">
                         <div className="mb-12 text-center">
                             <motion.div
@@ -233,57 +233,57 @@ export default function NewsPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                             <InsightCard
-                                image="https://picsum.photos/seed/insight1/800/450"
+                                image="/assets/img/California Sand DL TYPE_dl.png"
                                 category="Game Design"
-                                title="The Philosophy Behind Agent Design"
-                                excerpt="Our lead designer shares insights into how we create balanced and unique agents that fit into the tactical ecosystem."
-                                author={{ name: "Sarah Chen", role: "Lead Game Designer" }}
-                                readTime="8 min"
+                                title="Designing Deadlock"
+                                excerpt="From prototype to release: The journey of creating a Sentinel focused on trapping and area denial."
+                                author={{ name: "Nicholas Wu", role: "Game Designer" }}
+                                readTime="9 min"
                                 delay={0}
                             />
                             <InsightCard
-                                image="https://picsum.photos/seed/insight2/800/450"
-                                category="Art Direction"
-                                title="Creating Ascent: From Sketch to Playable Map"
-                                excerpt="A deep dive into the art and level design process that brought one of our most iconic maps to life."
-                                author={{ name: "Marcus Kim", role: "Art Director" }}
-                                readTime="10 min"
+                                image="/assets/img/LNY_Sage-2_ShoppingA.jpg"
+                                category="World Building"
+                                title="Environmental Storytelling"
+                                excerpt="How we place narrative clues in the background art of maps and menus."
+                                author={{ name: "Lydia Zen", role: "Env. Lead" }}
+                                readTime="6 min"
                                 delay={0.1}
                             />
                             <InsightCard
-                                image="https://picsum.photos/seed/insight3/800/450"
-                                category="Sound Design"
-                                title="Audio Cues: Designing for Competitive Clarity"
-                                excerpt="How we balance immersive soundscapes with competitive gameplay requirements for footsteps and abilities."
-                                author={{ name: "David Liu", role: "Audio Lead" }}
-                                readTime="6 min"
+                                image="/assets/img/Operator.jpeg"
+                                category="Balance"
+                                title="The Art of the Operator"
+                                excerpt="Balancing the most powerful weapon in the game: Costs, scope speeds, and movement penalties."
+                                author={{ name: "Penguin", role: "Balance Lead" }}
+                                readTime="11 min"
                                 delay={0.2}
                             />
                             <InsightCard
-                                image="https://picsum.photos/seed/insight4/800/450"
-                                category="Technical"
-                                title="128-Tick Servers: Why It Matters"
-                                excerpt="Our network engineering team explains how high tick rate servers improve hit registration and competitive integrity."
-                                author={{ name: "Emma Rodriguez", role: "Network Engineer" }}
-                                readTime="7 min"
+                                image="/assets/img/Vandal.jpeg"
+                                category="Audio"
+                                title="Weapon Sound Design"
+                                excerpt="Creating the satisfying 'crunch' of a Vandal headshot and distinctive firing sounds."
+                                author={{ name: "Peter Zinda", role: "Audio Director" }}
+                                readTime="5 min"
                                 delay={0.3}
                             />
                             <InsightCard
-                                image="https://picsum.photos/seed/insight5/800/450"
-                                category="Balance"
-                                title="Competitive Balance: Our Approach to Patches"
-                                excerpt="Understanding our data-driven approach to agent and weapon balance based on millions of matches."
-                                author={{ name: "Alex Thompson", role: "Balance Designer" }}
-                                readTime="9 min"
+                                image="/assets/img/China_CG_A2_Full.jpg"
+                                category="Animation"
+                                title="Rigging Jett's Dash"
+                                excerpt="A technical look at how we stretch and squash character models during high-speed mobility abilities."
+                                author={{ name: "Sean McSheehan", role: "Animator" }}
+                                readTime="8 min"
                                 delay={0.4}
                             />
                             <InsightCard
-                                image="https://picsum.photos/seed/insight6/800/450"
-                                category="Community"
-                                title="Building a Global Esports Ecosystem"
-                                excerpt="How we've created one of the fastest-growing esports scenes with VCT and community tournaments."
-                                author={{ name: "Jessica Park", role: "Esports Director" }}
-                                readTime="11 min"
+                                image="/assets/img/LNY_Sage-6_WrapUp.jpg"
+                                category="Production"
+                                title="Cinematic Post-Production"
+                                excerpt="Adding the final polish, lighting, and color grading to our seasonal cinematic trailers."
+                                author={{ name: "Blur Studio", role: "Partner" }}
+                                readTime="10 min"
                                 delay={0.5}
                             />
                         </div>
@@ -300,7 +300,7 @@ export default function NewsPage() {
                             <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
                                 Subscribe to our newsletter to get the latest news, patch notes, and developer insights delivered directly to your inbox.
                             </p>
-                            <div className="flex gap-4 max-w-md mx-auto">
+                            <div className="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
                                 <input
                                     type="email"
                                     placeholder="Enter your email"

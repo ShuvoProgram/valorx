@@ -24,7 +24,7 @@ export default function Home() {
         <Navbar />
 
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center px-8 md:px-24 pt-20 overflow-hidden">
+        <section className="relative min-h-screen flex items-center px-4 md:px-24 pt-20 overflow-hidden">
           <div className="relative z-10 max-w-2xl">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-[2px] w-12 bg-[#ff4655]" />
@@ -45,7 +45,7 @@ export default function Home() {
               Blend your style and experience on a global, competitive stage. You have 13 rounds to
               attack and defend your side using sharp gunplay and tactical abilities.
             </motion.p>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
               <TacticalButton primary>Play Free</TacticalButton>
               <div className="flex items-center gap-3 cursor-pointer group">
                 <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
@@ -60,7 +60,7 @@ export default function Home() {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 opacity-50"
           >
             <div className="w-[1px] h-12 bg-white" />
             <span className="text-[10px] tracking-widest uppercase text-white">Scroll</span>

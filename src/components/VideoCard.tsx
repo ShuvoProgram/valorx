@@ -11,6 +11,7 @@ interface VideoCardProps {
     views?: string;
     category?: string;
     delay?: number;
+    onClick?: () => void;
 }
 
 const VideoCard: React.FC<VideoCardProps> = ({
@@ -19,7 +20,8 @@ const VideoCard: React.FC<VideoCardProps> = ({
     duration,
     views,
     category,
-    delay = 0
+    delay = 0,
+    onClick
 }) => {
     return (
         <motion.div
@@ -28,6 +30,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
             viewport={{ once: true }}
             transition={{ delay, duration: 0.5 }}
             whileHover="hover"
+            onClick={onClick}
             className="relative group cursor-pointer overflow-hidden bg-[#1b2733]/30 border border-white/10"
         >
             {/* Thumbnail */}

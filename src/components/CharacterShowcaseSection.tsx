@@ -83,7 +83,7 @@ const CharacterShowcaseSection: React.FC = () => {
                 <h1 className="text-[12rem] font-header text-white opacity-[0.02] leading-none">PROTOCOL</h1>
             </div>
 
-            <div className="container mx-auto px-8 relative z-10">
+            <div className="container mx-auto px-4 md:px-8 relative z-10">
                 <div className="flex items-center gap-4 mb-8">
                     <div className="bg-[#ff4655] p-2 rounded-sm animate-pulse">
                         <Target color="white" size={24} />
@@ -95,7 +95,7 @@ const CharacterShowcaseSection: React.FC = () => {
                 {/* Main Layout Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     {/* LEFT: 3D MODEL (Span 5) */}
-                    <div className="lg:col-span-5 relative h-[700px] border border-white/10 bg-[#1b2733]/20 backdrop-blur-sm rounded-sm overflow-hidden group">
+                    <div className="lg:col-span-5 relative h-[400px] lg:h-[700px] border border-white/10 bg-[#1b2733]/20 backdrop-blur-sm rounded-sm overflow-hidden group">
                         {/* HUD Elements */}
                         <div className="absolute top-4 left-4 z-20 flex gap-2">
                             <span className="text-[10px] font-mono text-[#00f0ff] border border-[#00f0ff] px-2 py-0.5 uppercase tracking-widest">Signal Strong</span>
@@ -136,7 +136,7 @@ const CharacterShowcaseSection: React.FC = () => {
                                             <span className="w-2 h-2 bg-[#ff4655] rounded-full" />
                                             {activeChar.role}
                                         </motion.span>
-                                        <h1 className="text-8xl font-header text-white leading-[0.85] tracking-tight">{activeChar.name}</h1>
+                                        <h1 className="text-5xl md:text-8xl font-header text-white leading-[0.85] tracking-tight">{activeChar.name}</h1>
                                     </div>
                                     <div className="hidden md:block text-right">
                                         <div className="text-xs font-mono text-gray-500 uppercase tracking-widest">Origin</div>

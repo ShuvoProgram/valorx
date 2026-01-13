@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
             <div className="relative min-h-screen bg-[#0f1923]">
                 <Navbar />
 
-                <section className="relative min-h-screen px-8 md:px-24 pt-32 pb-20">
+                <section className="relative min-h-screen px-4 md:px-24 pt-32 pb-20">
                     <div className="max-w-4xl mx-auto">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="h-[2px] w-12 bg-[#ff4655]" />
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
 
                         <AnimatedText
                             text="PRIVACY POLICY"
-                            className="font-header text-5xl md:text-7xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-7xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.div
@@ -80,13 +80,6 @@ export default function PrivacyPolicyPage() {
                         </motion.div>
                     </div>
                 </section>
-
-                <footer className="bg-[#111] py-12 border-t border-white/10 text-center text-gray-500 text-xs font-bold tracking-widest">
-                    <div className="flex justify-center gap-8 mb-8">
-                        <Target size={24} className="text-[#ff4655]" />
-                    </div>
-                    <p>© 2024 VALORX STUDIOS. ALL RIGHTS RESERVED.</p>
-                </footer>
             </div>
         </>
     );

@@ -14,7 +14,7 @@ export default function CookiePreferencesPage() {
             <div className="relative min-h-screen bg-[#0f1923]">
                 <Navbar />
 
-                <section className="relative min-h-screen px-8 md:px-24 pt-32 pb-20">
+                <section className="relative min-h-screen px-4 md:px-24 pt-32 pb-20">
                     <div className="max-w-4xl mx-auto">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="h-[2px] w-12 bg-[#ff4655]" />
@@ -25,7 +25,7 @@ export default function CookiePreferencesPage() {
 
                         <AnimatedText
                             text="COOKIE PREFERENCES"
-                            className="font-header text-5xl md:text-7xl leading-[0.85] text-white mb-8"
+                            className="font-header text-4xl md:text-7xl leading-[0.85] text-white mb-8"
                         />
 
                         <motion.div
@@ -47,22 +47,22 @@ export default function CookiePreferencesPage() {
 
                                     <div className="space-y-4 mt-4">
                                         <div className="bg-[#1b2733]/40 border border-white/10 p-4">
-                                            <h3 className="text-white mb-2">Essential Cookies</h3>
+                                            <h3 className="font-header text-xl font-bold text-white mb-2 uppercase tracking-wide shadow-black drop-shadow-sm">Essential Cookies</h3>
                                             <p className="text-sm">Required for the platform to function. These cannot be disabled.</p>
                                         </div>
 
                                         <div className="bg-[#1b2733]/40 border border-white/10 p-4">
-                                            <h3 className="text-white mb-2">Performance Cookies</h3>
+                                            <h3 className="font-header text-xl font-bold text-white mb-2 uppercase tracking-wide shadow-black drop-shadow-sm">Performance Cookies</h3>
                                             <p className="text-sm">Help us understand how visitors interact with our platform by collecting anonymous information.</p>
                                         </div>
 
                                         <div className="bg-[#1b2733]/40 border border-white/10 p-4">
-                                            <h3 className="text-white mb-2">Functional Cookies</h3>
+                                            <h3 className="font-header text-xl font-bold text-white mb-2 uppercase tracking-wide shadow-black drop-shadow-sm">Functional Cookies</h3>
                                             <p className="text-sm">Remember your preferences like language settings and region selection.</p>
                                         </div>
 
                                         <div className="bg-[#1b2733]/40 border border-white/10 p-4">
-                                            <h3 className="text-white mb-2">Targeting Cookies</h3>
+                                            <h3 className="font-header text-xl font-bold text-white mb-2 uppercase tracking-wide shadow-black drop-shadow-sm">Targeting Cookies</h3>
                                             <p className="text-sm">Used to deliver relevant advertising and track campaign effectiveness.</p>
                                         </div>
                                     </div>
@@ -91,13 +91,6 @@ export default function CookiePreferencesPage() {
                         </motion.div>
                     </div>
                 </section>
-
-                <footer className="bg-[#111] py-12 border-t border-white/10 text-center text-gray-500 text-xs font-bold tracking-widest">
-                    <div className="flex justify-center gap-8 mb-8">
-                        <Target size={24} className="text-[#ff4655]" />
-                    </div>
-                    <p>© 2024 VALORX STUDIOS. ALL RIGHTS RESERVED.</p>
-                </footer>
             </div>
         </>
     );

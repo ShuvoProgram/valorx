@@ -59,7 +59,7 @@ const IssueCard: React.FC<IssueCardProps> = ({
         >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 mb-3">
-                <h3 className="text-white flex-1">{title}</h3>
+                <h3 className="font-header text-xl font-bold text-white flex-1 uppercase tracking-wide shadow-black drop-shadow-sm">{title}</h3>
                 <div
                     className={`px-3 py-1 ${statusConfig.bg} text-xs font-bold uppercase flex items-center gap-1`}
                     style={{ color: statusConfig.color }}
